@@ -1,3 +1,5 @@
+import csv
+
 class Goal():
     def __init__(self, name, target_amount, category):
         self.name = name
@@ -7,10 +9,8 @@ class Goal():
         self.status = 'В процессе'
 #пополнение
     def add_money(self, amount):
-        if self.current_balance + amount <= self.target_amount:
-            self.current_balance += amount
-        else:
-            self.current_balance = self.target_amount
+        self.current_balance += amount
+        self.update_status()
 
 #списание
 
@@ -20,6 +20,17 @@ class Goal():
         else:
             print(f'Снятие {amount} невозможно, баланс {self.current_balance}')
 
+#прогресс
+    def get_progress(self):
+        return (self.current_balance/self.target_amount) * 100
+    
+#Статус
+
+    def update_status(self):
+        if self.current_balance >= self.target_amount:
+            self.status = 'Выполнена'
+        
+
 
 
 #info
@@ -28,12 +39,13 @@ class Goal():
                 'Цель': self.target_amount,
                 'Баланс': self.current_balance,
                 'Категория': self.category,
-                'Статус': self.status}
+                'Статус': self.status,
+                'Прогресс': f'{self.get_progress():.2f}%'}
         
 goal = Goal('Ноутбук', 1000, 'Техника')
 goal.add_money(500)
 goal.debeting_money(300)
-goal.debeting_money(300)
+goal.add_money(900)
 print(goal.info())
 
 
