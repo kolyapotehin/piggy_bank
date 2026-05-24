@@ -1,7 +1,14 @@
 import csv
 
+categories = ['Здоровье', 'Хобби', 'Техника', 'Работа']
+goals = []
+
 class Goal():
     def __init__(self, name, target_amount, category):
+
+        if category not in categories:
+            print(f'Такой категории нет, выберете из {categories}')
+            return
         self.name = name
         self.target_amount = target_amount
         self.current_balance = 0
@@ -41,12 +48,30 @@ class Goal():
                 'Категория': self.category,
                 'Статус': self.status,
                 'Прогресс': f'{self.get_progress():.2f}%'}
+    
+
+    
+#Удаление цели
+def delete_goal(goal_name):
+    for goal in goals:
+        if goal.name == goal_name:
+            goals.remove(goal)
+            print(f'Цель {goal_name} удалена')
+        else:
+            print(f'Цель {goal_name} не найдена')
+
         
-goal = Goal('Ноутбук', 1000, 'Техника')
-goal.add_money(500)
-goal.debeting_money(300)
-goal.add_money(900)
-print(goal.info())
+goal1 = Goal('Ноутбук', 1000, 'Техника')
+goal2 = Goal('Ноутбуки', 1000, 'Техника')
+goals.append(goal1)
+goals.append(goal2)
+
+
+delete_goal('Ноутбук')
+for goal in goals:
+    print(f'Название целей {goal.info()}')
+
+
 
 
 
